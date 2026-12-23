@@ -2,9 +2,9 @@ name: Q-BioNeuroX CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   test:
@@ -18,7 +18,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-     - name: Run unit tests
+      - name: Run unit tests
         env:
           PYTHONPATH: .
         run: pytest -q
