@@ -66,11 +66,11 @@ with tab1:
         fig.add_trace(go.Scatter(x=[0, 1], y=[zne_p, raw_zne[0]], mode="lines", name="Linear Extrapolation"))
         fig.add_trace(go.Scatter(x=[0], y=[ideal_p], mode="markers", name="Ideal Target"))
         fig.update_layout(template="plotly_dark", height=400, xaxis_title="Noise Scale λ", yaxis_title="P(|1⟩)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     with col2:
         ops = dict(t_qc.count_ops())
         df_ops = pd.DataFrame({"Gate": list(ops.keys()), "Count": list(ops.values())})
-        st.dataframe(df_ops, use_container_width=True)
+        st.dataframe(df_ops, width="stretch")
         st.metric("Noisy MAE vs Ideal", f"{bench['noisy_mae']:.3f}")
         st.metric("ZNE MAE vs Ideal", f"{bench['zne_mae']:.3f}")
 
@@ -102,8 +102,8 @@ with tab2:
         )
     )
     fig_b.update_layout(template="plotly_dark", height=400, yaxis_title="Accuracy (%)")
-    st.plotly_chart(fig_b, use_container_width=True)
-    st.dataframe(df_bench, use_container_width=True)
+    st.plotly_chart(fig_b, width="stretch")
+    st.dataframe(df_bench, width="stretch")
 
 with tab3:
     st.markdown(
